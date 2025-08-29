@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>心动七夕，不期而遇</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        love: {
+                            pink: '#FF6B8B',
+                            purple: '#A77DC2',
+                            blue: '#7EB6FF',
+                            light: '#FFE6F0',
+                            dark: '#6A3780'
+                        }
+                    },
+                    fontFamily: {
+                        romantic: ['"Dancing Script"', 'cursive', 'sans-serif'],
+                        main: ['"Noto Sans SC"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 10px rgba(255, 107, 139, 0.5);
+            }
+            .text-shadow-lg {
+                text-shadow: 0 4px 20px rgba(167, 125, 194, 0.8);
+            }
+            .animate-float {
+                animation: float 6s ease-in-out infinite;
+            }
+            .animate-float-delayed {
+                animation: float 6s ease-in-out 2s infinite;
+            }
+            .animate-float-slow {
+                animation: float 8s ease-in-out infinite;
+            }
+            .animate-pulse-slow {
+                animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            }
+            .animate-sparkle {
+                animation: sparkle 2s infinite alternate;
+            }
+            .heart-beat {
+                animation: heartBeat 1.5s infinite;
+            }
+            .star {
+                position: absolute;
+                background-color: white;
+                border-radius: 50%;
+                animation: twinkle 2s infinite alternate;
+            }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        @keyframes sparkle {
+            0% { transform: scale(1); box-shadow: 0 0 10px rgba(255, 255, 255, 0.5); }
+            100% { transform: scale(1.1); box-shadow: 0 0 20px rgba(255, 255, 255, 0.8); }
+        }
+        
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+        
+        @keyframes twinkle {
+            0% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+        
+        /* 七夕风景动画 */
+        @keyframes moonGlow {
+            0% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+            100% { filter: brightness(1); }
+        }
+        
+        @keyframes floatCloud {
+            0% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); }
+            100% { transform: translateX(-10px); }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-love-dark via-love-purple to-love-blue font-main text-white overflow-x-hidden relative">
+    <!-- 星空背景 -->
+    <div id="stars" class="fixed inset-0 z-0"></div>
+    
+    <!-- 漂浮的爱心 -->
+    <div class="fixed inset-0 z-10 pointer-events-none overflow-hidden">
+        <div class="absolute top-1/4 left-1/5 text-5xl text-love-pink animate-float heart-beat">
+            <i class="fa fa-heart"></i>
+        </div>
+        <div class="absolute top-1/3 right-1/4 text-4xl text-love-light animate-float-delayed heart-beat">
+            <i class="fa fa-heart"></i>
+        </div>
+        <div class="absolute bottom-1/4 left-1/3 text-6xl text-love-pink animate-float-slow heart-beat">
+            <i class="fa fa-heart"></i>
+        </div>
+        <div class="absolute bottom-1/3 right-1/5 text-3xl text-love-light animate-float heart-beat">
+            <i class="fa fa-heart"></i>
+        </div>
+    </div>
+
+    <div class="container mx-auto px-4 py-12 relative z-20">
+        <!-- 标题部分 -->
+        <header class="text-center mb-16 mt-8">
+            <h1 class="text-[clamp(2.5rem,8vw,5rem)] font-romantic font-bold text-love-light text-shadow-lg mb-4 opacity-0 transform translate-y-8 transition-all duration-1000 ease-out" id="main-title">
+                心动七夕
+            </h1>
+            <p class="text-[clamp(1.5rem,5vw,3rem)] font-romantic text-love-light text-shadow opacity-0 transform translate-y-8 transition-all duration-1000 ease-out delay-300" id="subtitle">
+                不期而遇
+            </p>
+        </header>
+
+        <!-- 主内容区 -->
+        <main class="max-w-3xl mx-auto">
+            <!-- 用SVG绘制的七夕主题风景 -->
+            <div class="relative mb-16 rounded-2xl overflow-hidden shadow-2xl transform transition-transform duration-700 hover:scale-[1.02] opacity-0 transition-opacity duration-1000 ease-out delay-500" id="scenery">
+                <svg width="100%" height="400" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+                    <!-- 夜空 -->
+                    <rect width="800" height="400" fill="#2A1B3D" />
+                    
+                    <!-- 月亮 -->
+                    <circle cx="650" cy="80" r="50" fill="#FFE6F0" opacity="0.9" class="animate-[moonGlow_5s_infinite]" />
+                    <circle cx="630" cy="70" r="50" fill="#2A1B3D" />
+                    
+                    <!-- 云朵 -->
+                    <path d="M150,120 Q180,80 220,120 Q250,160 220,140 Q200,180 160,140 Q120,160 150,120" fill="#E0E0E0" opacity="0.7" class="animate-[floatCloud_15s_infinite]" />
+                    <path d="M350,100 Q380,60 420,100 Q450,140 420,120 Q400,160 360,120 Q320,140 350,100" fill="#E0E0E0" opacity="0.6" class="animate-[floatCloud_20s_infinite_2s]" />
+                    
+                    <!-- 远山 -->
+                    <path d="M0,300 Q200,200 400,280 Q600,220 800,260 L800,400 L0,400 Z" fill="#4A306D" />
+                    
+                    <!-- 近山 -->
+                    <path d="M0,320 Q150,250 300,300 Q450,230 600,280 Q750,220 800,290 L800,400 L0,400 Z" fill="#5F4B8B" />
+                    
+                    <!-- 水面 -->
+                    <rect x="0" y="320" width="800" height="80" fill="#3D285C" opacity="0.7" />
+                    
+                    <!-- 水面倒影 -->
+                    <path d="M650,370 Q650,390 650,400 M630,360 Q630,380 630,400" stroke="#FFE6F0" stroke-width="2" opacity="0.5" />
+                    
+                    <!-- 鹊桥剪影 -->
+                    <path d="M250,320 L400,250 L550,320" stroke="#D0C0E0" stroke-width="4" fill="none" />
+                    <path d="M300,320 L400,270 L500,320" stroke="#D0C0E0" stroke-width="3" fill="none" />
+                    <path d="M330,320 L400,285 L470,320" stroke="#D0C0E0" stroke-width="2" fill="none" />
+                    
+                    <!-- 牛郎织女剪影 -->
+                    <circle cx="320" cy="310" r="5" fill="#FFE6F0" />
+                    <circle cx="480" cy="310" r="5" fill="#FFE6F0" />
+                </svg>
+                <div class="absolute inset-0 bg-gradient-to-t from-love-dark/70 to-transparent flex items-end">
+                    <p class="p-6 text-xl md:text-2xl font-romantic">与你共度的每一刻，都是七夕</p>
+                </div>
+            </div>
+
+            <!-- 情书区域 -->
+            <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl shadow-xl border border-white/20 mb-16 transform transition-all duration-700 hover:shadow-love-pink/30 hover:border-love-pink/30 opacity-0 transition-opacity duration-1000 ease-out delay-700" id="love-letter">
+                <h2 class="text-3xl md:text-4xl font-romantic text-love-light mb-6 text-center">致 冰冰</h2>
+                <div class="space-y-4 text-lg leading-relaxed">
+                    <p>亲爱的冰冰，</p>
+                    <p>又是一年七夕，传说中牛郎织女相会的日子。而对我来说，每一天能与你相伴，都如同过节一般甜蜜。</p>
+                    <p>遇见你，是我生命中最美好的不期而遇。你的笑容，像夏日里的清风，吹散了我所有的烦恼；你的温柔，像冬夜里的暖炉，温暖了我每一个瞬间。</p>
+                    <p>我们一起经历的点点滴滴，都已成为我心中最珍贵的回忆。无论是欢声笑语，还是默默相伴，有你的日子总是那么安心而美好。</p>
+                    <p>这个七夕，我想告诉你：我爱你，不止今天，而是往后余生的每一天。</p>
+                    <p class="text-right mt-8 font-romantic text-2xl">永远爱你的人</p>
+                </div>
+            </div>
+
+            <!-- 倒计时和祝福 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl shadow-xl border border-white/20 transform transition-all duration-700 hover:shadow-love-blue/30 hover:border-love-blue/30 opacity-0 transition-opacity duration-1000 ease-out delay-900" id="countdown">
+                    <h3 class="text-2xl font-romantic text-love-light mb-4">我们相遇的日子</h3>
+                    <div class="flex justify-center space-x-8" id="days-counter">
+                        <div class="text-center">
+                            <div class="text-4xl md:text-5xl font-bold text-love-light" id="years">00</div>
+                            <div class="text-sm text-white/70">年</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl md:text-5xl font-bold text-love-light" id="days">00</div>
+                            <div class="text-sm text-white/70">天</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl shadow-xl border border-white/20 transform transition-all duration-700 hover:shadow-love-pink/30 hover:border-love-pink/30 opacity-0 transition-opacity duration-1000 ease-out delay-1000" id="wishes">
+                    <h3 class="text-2xl font-romantic text-love-light mb-4">七夕心愿</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <i class="fa fa-heart text-love-pink mr-3"></i>
+                            <span>愿我们的爱，如同星辰，永不熄灭</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-heart text-love-pink mr-3"></i>
+                            <span>愿每一个平凡的日子，都因你而精彩</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-heart text-love-pink mr-3"></i>
+                            <span>愿我们一起，走过无数个七夕</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-heart text-love-pink mr-3"></i>
+                            <span>愿张冰冰永远开心快乐，被爱包围</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 互动按钮 -->
+            <div class="text-center opacity-0 transition-opacity duration-1000 ease-out delay-1200" id="interaction">
+                <button id="love-button" class="bg-gradient-to-r from-love-pink to-love-purple text-white font-bold py-4 px-10 rounded-full text-lg shadow-lg transform transition-all duration-300 hover:scale-105 hover:shadow-love-pink/50 focus:outline-none focus:ring-4 focus:ring-love-pink/30">
+                    <i class="fa fa-heart mr-2"></i> 点击接收我的爱意
+                </button>
+                <div id="love-message" class="mt-6 text-xl font-romantic text-love-light hidden">
+                    冰冰，我爱你！
+                </div>
+            </div>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="text-center mt-20 pb-8 text-white/70 opacity-0 transition-opacity duration-1000 ease-out delay-1400" id="footer">
+            <p>七夕快乐，我最爱的张冰冰 ❤️</p>
+            <p class="mt-2 text-sm">永远属于你的浪漫时刻</p>
+        </footer>
+    </div>
+
+    <script>
+        // 页面加载完成后执行动画
+        document.addEventListener('DOMContentLoaded', function() {
+            // 显示元素动画
+            setTimeout(() => {
+                document.getElementById('main-title').classList.remove('opacity-0', 'translate-y-8');
+            }, 300);
+            
+            setTimeout(() => {
+                document.getElementById('subtitle').classList.remove('opacity-0', 'translate-y-8');
+            }, 600);
+            
+            setTimeout(() => {
+                document.getElementById('scenery').classList.remove('opacity-0');
+            }, 900);
+            
+            setTimeout(() => {
+                document.getElementById('love-letter').classList.remove('opacity-0');
+            }, 1200);
+            
+            setTimeout(() => {
+                document.getElementById('countdown').classList.remove('opacity-0');
+            }, 1500);
+            
+            setTimeout(() => {
+                document.getElementById('wishes').classList.remove('opacity-0');
+            }, 1700);
+            
+            setTimeout(() => {
+                document.getElementById('interaction').classList.remove('opacity-0');
+            }, 2000);
+            
+            setTimeout(() => {
+                document.getElementById('footer').classList.remove('opacity-0');
+            }, 2300);
+            
+            // 创建星空背景
+            createStars();
+            
+            // 初始化倒计时（只显示年和天）
+            initCountdown();
+            
+            // 绑定按钮事件
+            document.getElementById('love-button').addEventListener('click', function() {
+                const message = document.getElementById('love-message');
+                message.classList.remove('hidden');
+                message.classList.add('animate-pulse-slow');
+                
+                // 创建更多爱心
+                createHearts(15);
+            });
+        });
+        
+        // 创建星空
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starsCount = 150;
+            
+            for (let i = 0; i < starsCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // 随机大小
+                const size = Math.random() * 3 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                // 随机位置
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                
+                // 随机闪烁延迟
+                star.style.animationDelay = `${Math.random() * 2}s`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // 创建爱心
+        function createHearts(count) {
+            const container = document.querySelector('.fixed.inset-0.z-10');
+            
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '<i class="fa fa-heart"></i>';
+                heart.classList.add('absolute', 'text-love-pink', 'heart-beat');
+                
+                // 随机大小
+                const size = Math.random() * 20 + 10;
+                heart.style.fontSize = `${size}px`;
+                
+                // 随机位置
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.top = `${Math.random() * 100}%`;
+                
+                // 随机透明度
+                heart.style.opacity = Math.random() * 0.8 + 0.2;
+                
+                // 动画
+                heart.style.animation = `float ${Math.random() * 4 + 4}s ease-in-out infinite, fadeOut 4s forwards`;
+                
+                container.appendChild(heart);
+                
+                // 移除元素
+                setTimeout(() => {
+                    heart.remove();
+                }, 4000);
+            }
+        }
+        
+        // 倒计时功能 - 只计算年和天
+        function initCountdown() {
+            // 相遇日期：2023年9月17号
+            const meetingDate = new Date('2023-09-17');
+            // 当前日期：2025年8月29号（根据需求固定）
+            const now = new Date('2025-08-29');
+            
+            // 计算时间差（毫秒）
+            const timeDiff = now - meetingDate;
+            
+            // 计算总天数
+            const totalDays = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+            
+            // 计算年数和剩余天数
+            const years = Math.floor(totalDays / 365);
+            const days = totalDays % 365;
+            
+            // 更新显示
+            document.getElementById('years').textContent = years.toString().padStart(2, '0');
+            document.getElementById('days').textContent = days.toString().padStart(3, '0');
+        }
+        
+        // 添加全局样式
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                0% { opacity: 1; }
+                100% { opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
+    
